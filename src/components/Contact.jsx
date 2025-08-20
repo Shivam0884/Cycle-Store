@@ -21,13 +21,16 @@ export default function ContactUs() {
     setStatus("⏳ Sending...");
 
     try {
-      const response = await fetch("http://localhost:5000/send-sms", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData), // send form data
-      });
+      const response = await fetch(
+        "https://cycle-store-q95c.vercel.app/send-sms",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData), // send form data
+        }
+      );
 
       const data = await response.json();
 
